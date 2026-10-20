@@ -25,7 +25,7 @@ EMBEDDING_MODEL = os.environ.get("EMBEDDING_MODEL", "nomic-embed-text")
 # running. Tests set this to "fake"; CI has no Ollama at all.
 EMBEDDING_PROVIDER = os.environ.get("EMBEDDING_PROVIDER", "ollama")
 
-GENERATION_MODEL = os.environ.get("GENERATION_MODEL", "qwen2.5:7b-instruct")
+GENERATION_MODEL = os.environ.get("GENERATION_MODEL", "qwen3.5:9b")
 
 # Same "ollama" vs "fake" split as embeddings, same reason: tests and CI can't
 # depend on a live model.

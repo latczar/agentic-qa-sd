@@ -108,7 +108,7 @@ services:
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
       EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
       EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-ollama}
-      GENERATION_MODEL: ${GENERATION_MODEL:-qwen2.5:7b-instruct}
+      GENERATION_MODEL: ${GENERATION_MODEL:-qwen3.5:9b}
       LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
       MCP_SERVER_URL: ${MCP_SERVER_URL:-http://mcp-server:8080/mcp}
       RETRIEVAL_MODE: ${RETRIEVAL_MODE:-mcp}

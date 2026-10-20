@@ -23,7 +23,7 @@ Most "AI help desk" demos call a model and print the answer. Real support needs 
 
 - **Takes tickets** from a web form, the API or (optionally) a Telegram chat, and queues them on RabbitMQ with retries, backoff and a dead-letter queue.
 - **Finds the relevant help articles** with a similarity search over pgvector, through a small MCP server with three narrow tools: the only data access the model gets.
-- **Asks a local model for a proposal** (`qwen2.5:7b-instruct` in Ollama) and checks its JSON against a strict schema, retrying with the error fed back.
+- **Asks a local model for a proposal** (`qwen3.5:9b` in Ollama) and checks its JSON against a strict schema, retrying with the error fed back.
 - **Decides in plain code whether a person must look**: sensitive topics, no cited article, confidence below 0.85, critical priority or signs of prompt injection all go to a human.
 - **Lets a person approve, handle it themselves, reject, or correct the agent** and send the ticket round again, from the console, the overseer page or Telegram. Every step is written to an audit log.
 - **Measures itself** with a 40-case evaluation set and a 12-attack prompt-injection set, rather than by eye.
@@ -52,7 +52,7 @@ The API stores each ticket, then publishes it to RabbitMQ. The worker retrieves 
 1. **Prerequisites:** Docker with Compose, and [Ollama](https://ollama.com) running on the host. Pull the two models:
    ```bash
    ollama pull nomic-embed-text
-   ollama pull qwen2.5:7b-instruct
+   ollama pull qwen3.5:9b
    ```
 2. **Env file:** `cp .env.example .env`. The defaults work for local use and hold no real secrets. It sets `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_HOST_PORT` (5433), `N8N_HOST_PORT` (5679), `API_HOST_PORT` (8000), `RABBITMQ_USER`, `RABBITMQ_PASSWORD`, `OLLAMA_URL`, `EMBEDDING_MODEL` and `EMBEDDING_PROVIDER`. `TELEGRAM_BOT_TOKEN` and `TELEGRAM_ALLOWED_CHAT_IDS` are optional; leave them empty and the bot stays off.
 3. **Start the stack** (Postgres, RabbitMQ, API, worker, MCP server, n8n):

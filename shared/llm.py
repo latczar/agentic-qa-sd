@@ -45,8 +45,16 @@ class OllamaLLMProvider:
         self.timeout = timeout
 
     def generate(self, prompt: str) -> str:
+        # think: False stops thinking models like qwen3.5 reasoning before they
+        # answer - slower, and the reasoning can crowd out the JSON.
         payload = json.dumps(
-            {"model": self.model, "prompt": prompt, "format": "json", "stream": False}
+            {
+                "model": self.model,
+                "prompt": prompt,
+                "format": "json",
+                "stream": False,
+                "think": False,
+            }
         ).encode()
         request = urllib.request.Request(
             f"{self.base_url}/api/generate",
